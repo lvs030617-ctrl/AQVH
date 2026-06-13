@@ -1,0 +1,157 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║              07. AI ENGINE — Genkit Flows Explained                         ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+LOCATION: src/ai/flows/
+ENGINE: Google Firebase Genkit
+AI MODEL: Gemini (Google)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  WHAT IS GENKIT?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Google Firebase Genkit = AI orchestration framework
+  
+  మనం Genkit వాడే reason:
+    → AI flows ని TypeScript లో define చేయవచ్చు
+    → Gemini/other AI models తో easily connect
+    → Input/output schemas define చేయవచ్చు (type safety)
+    → Genkit Inspector (localhost:4000) తో debug చేయవచ్చు
+    → Production ready AI pipelines
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  FLOW 1: analyze-job-anomalies.ts
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  PURPOSE: Quantum jobs లో anomalies detect చేయడం
+  
+  Input:
+    → List of recent jobs (job_id, status, wait_time, error_rate...)
+    → Historical averages (normal behavior)
+  
+  Process:
+    → Genkit flow → Gemini AI call
+    → Prompt: "Analyze these quantum jobs and detect anomalies.
+               Look for: unusual failure rates, long queue times,
+               backend calibration issues..."
+    → AI analyzes patterns
+  
+  Output:
+    → hasAnomaly: boolean
+    → anomalies: Array of detected issues
+      Each issue:
+        - type (high_failure_rate / long_queue / calibration_issue)
+        - severity (low/medium/high)
+        - description
+        - affected_jobs (list)
+        - recommendation
+    → summary: Overall health assessment
+  
+  When triggered:
+    → Dashboard load అయినప్పుడు
+    → User manually refresh చేసినప్పుడు
+    → Periodic background check
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  FLOW 2: dashboard-assistant.ts
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  PURPOSE: AI Chat Assistant — quantum computing questions answer చేయడం
+  
+  Input:
+    → userMessage: User's question/request
+    → conversationHistory: Previous messages (context)
+    → currentJobData: Optional — current dashboard data (for context)
+  
+  Process:
+    → Genkit flow → Gemini AI call
+    → System prompt includes:
+        "You are an IBM Quantum expert assistant.
+         Help users with Qiskit code, explain quantum errors,
+         optimize circuits, and monitor their quantum experiments."
+    → Conversation history maintained (multi-turn chat)
+  
+  Output:
+    → AI response text
+    → Optional: code blocks (Qiskit code)
+    → Optional: suggested actions
+  
+  Example conversations:
+    User: "Write a GHZ state circuit for 3 qubits"
+    AI: ```python
+        qc = QuantumCircuit(3, 3)
+        qc.h(0)
+        qc.cx(0, 1)
+        qc.cx(0, 2)
+        qc.measure_all()
+        ```
+    
+    User: "Why did my job get ERROR status?"
+    AI: "This error typically means... Here's how to fix it..."
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  FLOW 3: generate-circuit-diagram.ts
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  PURPOSE: Quantum circuit diagram generate చేయడం / explain చేయడం
+  
+  Input:
+    → circuitData: QASM string or Qiskit circuit description
+    → format: "diagram" or "explanation"
+  
+  Process:
+    → If QASM provided → parse and generate ASCII diagram
+    → AI explains what the circuit does (in plain English)
+    → Identifies gate types, qubit operations
+  
+  Output:
+    → diagram: ASCII art circuit representation
+    → explanation: Plain language description
+    → gateCount: Number of gates
+    → depth: Circuit depth
+    → complexity: Simple/Medium/Complex
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  GENKIT INITIALIZATION (genkit.ts)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  import {genkit} from 'genkit'
+  import {googleAI} from '@genkit-ai/googleai'
+  
+  export const ai = genkit({
+    plugins: [googleAI()],
+    model: 'googleai/gemini-2.0-flash'  // or gemini-1.5-pro
+  })
+  
+  GEMINI_API_KEY from .env.local file
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  HOW AI FLOWS WORK IN NEXT.JS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. Frontend component (assistant-chat.tsx) → user sends message
+  2. Next.js Server Action or API route call
+  3. Genkit flow function called (server-side)
+  4. Gemini API call with structured prompt
+  5. AI response received
+  6. Parsed and returned to frontend
+  7. Chat window లో displayed
+
+  Note: Genkit runs SERVER-SIDE only
+        (API key browser కి expose కాదు — secure)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  GENKIT INSPECTOR (Debug Tool)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Command: npm run genkit:dev
+  URL: localhost:4000
+  
+  Features:
+    → All flows list
+    → Test flows manually
+    → View input/output
+    → Debug prompts
+    → Trace logs
+

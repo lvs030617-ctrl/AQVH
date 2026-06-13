@@ -1,0 +1,153 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║              05. BACKEND DEEP DIVE — Python FastAPI (backend.py)            ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+FILE: Backend/backend.py (660 lines)
+SERVER: FastAPI + uvicorn
+PORT: localhost:8000
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 1: IBM QUANTUM CONNECTION (Lines 34-65)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Environment variables నుండి credentials load అవుతాయి:
+    TOKEN    = IBM_QUANTUM_TOKEN
+    INSTANCE = IBM_QUANTUM_INSTANCE  
+    CHANNEL  = IBM_QUANTUM_CHANNEL (default: "ibm_cloud")
+
+  Connection attempt:
+    QiskitRuntimeService(channel, token, instance)
+    → Success: "✅ Connected to IBM Quantum Runtime service"
+    → Fail:    "❌ Failed to connect" — app still runs without live connection
+
+  Startup check: Available backends list fetch చేసి log చేస్తుంది
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 2: HELPER FUNCTIONS (Lines 92-133)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  STATUS_MAP — Job status normalize చేస్తుంది
+    "DONE" → "COMPLETED"
+    "CANCELED" → "CANCELLED"
+    ఇలా IBM API లో different spellings ని uniform చేస్తుంది
+
+  normalize_status(status_obj) → string
+    → Job status object నుండి clean string తీస్తుంది
+
+  mask_user_id(user_id) → "user_abc123"
+    → User privacy protect చేయడానికి SHA256 hash వాడతాం
+    → Real IBM user ID display చేయకుండా masked version show చేస్తాం
+
+  safe_call(obj, attr) → value or None
+    → Attribute safely access చేస్తుంది (error throw కాకుండా)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 3: job_to_dict() — Heart of the Backend (Lines 135-347)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ఒక IBM job object ని చూసి అన్ని details extract చేస్తుంది:
+
+  PART 1 - Basic Metadata:
+    job_id, program_id, instance, masked user
+
+  PART 2 - Backend/Environment:
+    backend name (ibm_brisbane etc.)
+    is_simulator? → mode = "Simulator" or "Real Quantum Computer"
+    region extraction (US East, Europe, Asia Pacific etc.)
+    
+    Optimization: 
+      → lite=True mode లో backend() API call skip చేస్తాం (faster)
+      → lite=False లో full backend object fetch
+
+  PART 3 - Status & Timeline:
+    status (QUEUED/RUNNING/COMPLETED/ERROR)
+    created_iso, completed_iso (datetime formatted)
+    total_completion_time (seconds)
+    pending_time (queue wait time)
+    in_progress_time (actual run time)
+
+  PART 4 - Usage & Metrics:
+    QPU seconds used
+    elapsed_time
+    qiskit_runtime_usage
+
+  PART 5 - Inputs (circuits, PUBs, observables):
+    Circuit QASM string
+    Qiskit circuit string representation
+    PUBs (Primitive Unified Blocs)
+    Observables
+
+  PART 6 - Results:
+    If COMPLETED: job.result() fetch → counts/measurements
+    Async call: asyncio.to_thread(job.result) — non-blocking
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 4: backend_to_dict() — Backend Health (Lines 358-513)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ఒక IBM quantum computer (backend) గురించి అన్ని info:
+
+  Basic Info (fast):
+    name, status (active/inactive), operational
+    qubit_count, pending_jobs, qpu_version
+    processor_type (Eagle r3, Falcon etc.)
+    basis_gates, CLOPS value
+
+  Detailed Calibration (slow, detailed=True only):
+    Per-qubit data:
+      T1 (microseconds) — qubit coherence time
+      T2 (microseconds) — qubit dephasing time
+      readout_error — measurement error rate
+    
+    Gate metrics:
+      2-qubit gate error rates (CX, ECR, CZ gates)
+      SX gate error rates
+      Median and best values calculated using numpy
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 5: API ROUTES (Lines 541-660)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  POST /api/jobs — Submit new quantum job
+    → Bell state circuit create చేసి submit చేస్తుంది
+    → QuantumCircuit(2,2) → Hadamard + CNOT gate
+    → Sampler primitive తో 1024 shots run
+    → Returns: {job_id, status: "QUEUED"}
+
+  GET /api/jobs — All jobs list
+    → Parameters: limit, status filter, lite mode
+    → asyncio.gather() తో parallel fetch (fast)
+    → Returns: Array of job objects
+
+  GET /api/jobs/{job_id} — Specific job
+    → Full detail fetch (lite=False)
+    → Returns: Complete job object with circuit, result
+
+  GET /api/backends — All backends
+    → detailed=False (fast mode)
+    → Returns: List of quantum computers with basic info
+
+  GET /api/backends/{name} — Specific backend
+    → detailed=True (slow, full calibration data)
+    → Returns: Complete backend data with qubit properties
+
+  GET /api/metrics — Overall metrics
+    → All jobs fetch → calculate_metrics()
+    → Returns: total_jobs, live_jobs, success_rate, avg_wait_time
+
+  CORS: allow_origins=["*"] — all origins allowed (dev mode)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  REQUIREMENTS (requirements.txt)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  fastapi          — Web framework
+  uvicorn          — ASGI server
+  qiskit           — Quantum computing SDK
+  qiskit-ibm-runtime — IBM Quantum connection
+  pydantic         — Data validation
+  python-dotenv    — .env file loading
+  certifi          — SSL certificates (Windows fix)
+  numpy            — Numerical calculations
+

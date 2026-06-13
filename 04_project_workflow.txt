@@ -1,0 +1,177 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║              04. PROJECT WORKFLOW — Data ఎలా Flow అవుతుంది?                ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  COMPLETE DATA FLOW DIAGRAM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  [IBM Quantum Cloud]
+        ↕  (Qiskit IBM Runtime SDK)
+  [Python FastAPI Backend]  ←→  [Next.js Frontend]  ←→  [User Browser]
+        ↕                              ↕
+  [localhost:8000]            [localhost:9002]
+                                       ↕
+                              [Genkit AI Engine]
+                                       ↕
+                              [Gemini AI (Google)]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STEP-BY-STEP WORKFLOW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1: USER VISITS THE APP
+  User browser → localhost:9002 → Next.js Landing Page (page.tsx)
+  
+  Landing Page లో:
+    • "Get Started" button → /signup page
+    • "Sign In" button     → /login page
+    • Features section
+    • Pricing page
+    • About page
+
+────────────────────────────────────────────────────────────────────────────
+STEP 2: AUTHENTICATION
+  User → /login లేదా /signup
+  
+  Features:
+    • Email + Password login
+    • Social login (GitHub, Google) — simulated
+    • Forgot password flow
+    • Currently: Simulated auth (no real DB)
+  
+  After login → /dashboard redirect
+
+────────────────────────────────────────────────────────────────────────────
+STEP 3: DASHBOARD LOADS
+  User → /dashboard
+  
+  Dashboard Layout (layout.tsx) loads:
+    • Sidebar navigation
+    • Top header with settings, profile, theme toggle
+  
+  Dashboard page (page.tsx) loads:
+    • KPI Cards (total jobs, success rate, active sessions...)
+    • Job status charts
+    • Daily summary chart
+    • Recent jobs table (mini version)
+
+────────────────────────────────────────────────────────────────────────────
+STEP 4: LIVE MODE vs MOCK MODE
+  
+  Settings Dialog లో user choose చేయవచ్చు:
+  
+  MOCK MODE (default):
+    → src/data/ folder లో static JSON data వాడతాం
+    → IBM Quantum account అవసరం లేదు
+    → Demo/testing కోసం perfect
+  
+  LIVE MODE:
+    → Frontend → HTTP request → Python Backend (localhost:8000)
+    → Backend → IBM Quantum Cloud → Real job data fetch
+    → Backend → Response → Frontend → Display
+
+────────────────────────────────────────────────────────────────────────────
+STEP 5: PYTHON BACKEND API CALLS (Live Mode)
+
+  Frontend calls these Python API endpoints:
+
+  GET  /api/jobs              → All quantum jobs list fetch
+  GET  /api/jobs/{job_id}     → Specific job details fetch
+  POST /api/jobs              → New quantum job submit
+  GET  /api/backends          → All IBM Quantum backends list
+  GET  /api/backends/{name}   → Specific backend details + calibration
+  GET  /api/metrics           → Overall metrics (success rate, QPU usage)
+
+  Backend Process:
+    → IBM_QUANTUM_TOKEN తో QiskitRuntimeService connect
+    → service.jobs() → job list
+    → job.status(), job.metrics(), job.result() → job details
+    → FastAPI response → JSON data → Frontend
+
+────────────────────────────────────────────────────────────────────────────
+STEP 6: JOB TRACKING
+  
+  /dashboard/jobs page:
+    → Jobs Table (jobs-table.tsx) shows:
+        - Job ID
+        - Status (QUEUED/RUNNING/COMPLETED/ERROR)
+        - Backend name (ibm_brisbane etc.)
+        - Submission time
+        - QPU seconds used
+        - Region
+    
+    → Click on any job → Job Details Drawer opens (job-details-drawer.tsx)
+        - Full job metadata
+        - Circuit diagram
+        - QASM code
+        - Result data
+        - Status history timeline
+
+────────────────────────────────────────────────────────────────────────────
+STEP 7: AI ASSISTANT
+  
+  /dashboard/ai-tools (లేదా) Dashboard లో AI chat panel:
+    
+    User types query → dashboard-assistant.ts (Genkit flow)
+    → Gemini AI API call
+    → AI response (Qiskit code, error explanation, circuit optimization)
+    → Display in chat window
+  
+  AI can help with:
+    → "Write a Bell state circuit in Qiskit"
+    → "Why did my job fail with this error?"
+    → "How to optimize this quantum circuit?"
+
+────────────────────────────────────────────────────────────────────────────
+STEP 8: ANOMALY DETECTION
+  
+  Automatic background process:
+    → analyze-job-anomalies.ts (Genkit AI flow)
+    → Job data analyze చేస్తుంది
+    → Detects:
+        • High failure rate (normal కంటే ఎక్కువ errors)
+        • Unusual queue wait times
+        • Backend calibration issues
+    → Anomaly Dialog popup (anomaly-dialog.tsx) shows alert to user
+
+────────────────────────────────────────────────────────────────────────────
+STEP 9: BACKEND HEALTH MONITORING
+  
+  /dashboard/explore page:
+    → GET /api/backends → backend list
+    → ప్రతి backend కి:
+        • Status (active/inactive)
+        • Qubit count
+        • Pending jobs count
+        • Calibration data (T1, T2, readout error)
+    → Backend Charts (backend-charts.tsx) show metrics
+
+────────────────────────────────────────────────────────────────────────────
+STEP 10: REPORTS & EXPORT
+  
+  /dashboard/reports page:
+    → Period-wise job summaries
+    → Charts: daily/weekly/monthly views
+  
+  Export Dialog (export-dialog.tsx):
+    → Job data export to CSV or JSON format
+    → Research papers కోసం ready-to-use data
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SIMPLIFIED FLOW (చిన్నగా చెప్పాలంటే)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  User Login → Dashboard Open → (Mock/Live Mode choose)
+     ↓
+  Live Mode: Frontend → Python API → IBM Quantum → Job Data
+     ↓
+  Dashboard shows: Jobs, Metrics, Charts, Backend Health
+     ↓
+  AI Chat: User question → Genkit → Gemini → Answer
+     ↓
+  Anomaly detected: Auto alert → User notification
+     ↓
+  Export: Download job data as CSV/JSON
+

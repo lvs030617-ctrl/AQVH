@@ -1,0 +1,168 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║              06. FRONTEND DEEP DIVE — Next.js Pages & Components            ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PAGE 1: LANDING PAGE  (/  →  src/app/page.tsx)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Sections:
+  
+  🔹 Navbar (fixed top)
+      → IBM Quantum Observer logo + CircuitBoard icon
+      → Links: Features, Pricing, About
+  
+  🔹 Hero Section
+      → Big gradient heading: "IBM Quantum Observer"
+      → Subtitle: "Real-time monitoring, anomaly detection, AI-driven insights"
+      → Radial gradient dot background effect
+      → CTA Buttons: "Get Started" (/signup), "Sign In" (/login)
+  
+  🔹 Dashboard Preview Section
+      → Mock browser window showing dashboard layout
+      → Hover effect: "View Live Demo" button appears
+      → Link to /dashboard
+  
+  🔹 Features Section (6 cards)
+      1. Live Job Tracking     (Activity icon - blue)
+      2. AI Assistant (Genkit) (Bot icon - purple)
+      3. Anomaly Detection     (Zap icon - red)
+      4. Backend Health        (Server icon - green)
+      5. Session History       (Calendar icon - yellow)
+      6. Mock & Live Modes     (Settings icon - indigo)
+  
+  🔹 Footer
+      → Copyright, Terms of Service, Privacy links
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PAGE 2: AUTH PAGES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  /login          → Email/Password + GitHub/Google login
+  /signup         → Account create form
+  /forgot-password → Password reset flow
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PAGE 3: DASHBOARD HOME  (/dashboard  →  dashboard/page.tsx)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  KPI Cards (kpi-cards.tsx):
+    → Total Jobs count
+    → Live Jobs (RUNNING + QUEUED)
+    → Success Rate (%)
+    → Average Wait Time
+    → Open Sessions
+    → API Speed (ms)
+
+  Charts Section:
+    → Status Chart (status-chart.tsx) — pie chart of job statuses
+    → Daily Summary Chart (daily-summary-chart.tsx) — bar chart
+    → API Speed Gauge (api-speed-gauge.tsx) — speed meter
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PAGE 4: JOBS  (/dashboard/jobs)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Jobs Table (jobs-table.tsx):
+    Columns:
+      • Job ID (clickable)
+      • Status badge (color-coded)
+      • Program type
+      • Backend (quantum computer name)
+      • Region
+      • Submitted time
+      • QPU seconds
+      • Mode (Real/Simulator)
+    
+    Features:
+      • Sorting, filtering
+      • Click → opens Job Details Drawer
+  
+  Job Details Drawer (job-details-drawer.tsx):
+    → Full job information panel
+    → Status history timeline
+    → Circuit diagram display
+    → QASM code view
+    → Result data
+    → Timing breakdown (pending time, run time)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PAGE 5: AI TOOLS  (/dashboard/ai-tools)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  AI Chat (assistant-chat.tsx):
+    → Chat interface (like ChatGPT style)
+    → User query → Genkit flow → Gemini response
+    → Qiskit code generation with syntax highlighting
+    → Error explanation in plain language
+    → Circuit optimization suggestions
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PAGE 6: EXPLORE  (/dashboard/explore)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Backend explorer:
+    → List of all IBM Quantum computers
+    → Click on backend → detailed calibration data
+    → Backend Charts (backend-charts.tsx): T1, T2, error rates
+    → Qubit topology visualization
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PAGE 7: REPORTS  (/dashboard/reports)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Periodic Report Chart (periodic-report-chart.tsx):
+    → Weekly/Monthly job summaries
+    → Success vs failure trends
+  
+  Export Dialog (export-dialog.tsx):
+    → Format: CSV or JSON
+    → Filter by date range
+    → Download button
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  DASHBOARD HEADER (dashboard-header.tsx)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Top navigation bar contains:
+    → Page title
+    → Theme Toggle (dark-header.tsx) — dark/light switch
+    → Language Switcher (language-switcher.tsx) — EN/others
+    → Settings icon → Settings Dialog (settings-dialog.tsx)
+        • Live Mode / Mock Mode toggle
+        • Refresh interval
+        • Other preferences
+    → Profile icon → Profile Sheet (profile-sheet.tsx)
+        • User name, email
+        • Plan info
+        • Logout
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ANOMALY DETECTION POPUP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Anomaly Dialog (anomaly-dialog.tsx):
+    → Automatic detection result display
+    → Shows: type of anomaly, severity, affected jobs
+    → AI-generated explanation (via Genkit)
+    → Dismiss or investigate options
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  OTHER PAGES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  /dashboard/sessions   → Session history (grouped by date)
+  /dashboard/calculator → QPU time calculator tool
+  /dashboard/docs       → Built-in documentation
+  /dashboard/note       → Quick notes for researchers
+  /dashboard/account    → Account settings
+  /dashboard/profile    → User profile details
+
+  /about   → About the project page
+  /pricing → SaaS pricing plans
+    → Observer plan (Free)
+    → Researcher plan (Pro)
+    → Lab plan (Enterprise)
+    → Monthly/Annual toggle
+

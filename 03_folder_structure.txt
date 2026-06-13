@@ -1,0 +1,103 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║              03. FOLDER STRUCTURE — Project లో ఏ files ఎక్కడ ఉన్నాయి?     ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+AQVH-FINAL/
+├── 📄 README.md                    → Project documentation (English)
+├── 📄 PROJECT_DOCUMENTATION.md     → Detailed project docs
+├── 📄 IBM_QUANTUM_SETUP.md         → IBM Quantum setup guide
+├── 📄 RUNNING_THE_APP.md           → How to run the app
+├── 📄 DEPLOY_NETLIFY_FIX.md        → Netlify deployment fixes
+├── 📄 package.json                 → Node.js dependencies list
+├── 📄 next.config.js               → Next.js configuration
+├── 📄 tailwind.config.ts           → Tailwind CSS configuration
+├── 📄 tsconfig.json                → TypeScript configuration
+├── 📄 netlify.toml                 → Netlify deployment config
+├── 📄 apphosting.yaml              → Firebase hosting config
+│
+├── 📁 Backend/                     ← PYTHON BACKEND
+│   ├── 📄 backend.py               → Main FastAPI server (660 lines)
+│   │                                  → API routes: /api/jobs, /api/backends, /api/metrics
+│   ├── 📄 ibm_cloud_client.py      → IBM Cloud connection helper
+│   ├── 📄 inspect_backend.py       → Backend inspection utility
+│   ├── 📄 requirements.txt         → Python dependencies
+│   ├── 📄 run_app.ps1              → PowerShell startup script
+│   └── 📄 start_backend.ps1        → Quick backend start script
+│
+└── 📁 src/                         ← NEXT.JS SOURCE CODE
+    │
+    ├── 📁 ai/                      ← AI ENGINE (Genkit)
+    │   ├── 📄 genkit.ts            → Genkit initialization
+    │   ├── 📄 dev.ts               → Development config
+    │   └── 📁 flows/               → AI Flow definitions
+    │       ├── 📄 analyze-job-anomalies.ts    → Anomaly detection AI
+    │       ├── 📄 dashboard-assistant.ts      → Chat AI assistant
+    │       └── 📄 generate-circuit-diagram.ts → Circuit diagram generator
+    │
+    ├── 📁 app/                     ← PAGES (Next.js App Router)
+    │   ├── 📄 layout.tsx           → Root layout (HTML head, body)
+    │   ├── 📄 globals.css          → Global CSS styles
+    │   ├── 📄 page.tsx             → Landing page (Home "/")
+    │   ├── 📁 login/               → /login page
+    │   ├── 📁 signup/              → /signup page
+    │   ├── 📁 forgot-password/     → /forgot-password page
+    │   ├── 📁 about/               → /about page
+    │   ├── 📁 pricing/             → /pricing page
+    │   └── 📁 dashboard/           ← DASHBOARD (Main App)
+    │       ├── 📄 layout.tsx       → Dashboard layout (sidebar + header)
+    │       ├── 📄 page.tsx         → Dashboard home (/dashboard)
+    │       ├── 📁 jobs/            → /dashboard/jobs — Job list
+    │       ├── 📁 sessions/        → /dashboard/sessions — Sessions
+    │       ├── 📁 ai-tools/        → /dashboard/ai-tools — AI features
+    │       ├── 📁 reports/         → /dashboard/reports — Reports
+    │       ├── 📁 explore/         → /dashboard/explore — Backend explorer
+    │       ├── 📁 calculator/      → /dashboard/calculator — QPU calc
+    │       ├── 📁 docs/            → /dashboard/docs — Documentation
+    │       ├── 📁 note/            → /dashboard/note — Notes
+    │       ├── 📁 account/         → /dashboard/account — Account settings
+    │       └── 📁 profile/         → /dashboard/profile — User profile
+    │
+    ├── 📁 components/              ← REUSABLE COMPONENTS
+    │   ├── 📁 dashboard/           → Dashboard-specific components (17 files)
+    │   │   ├── 📄 dashboard-header.tsx     → Top navigation bar
+    │   │   ├── 📄 jobs-table.tsx           → Jobs data table
+    │   │   ├── 📄 kpi-cards.tsx            → KPI metric cards
+    │   │   ├── 📄 assistant-chat.tsx       → AI chat window
+    │   │   ├── 📄 anomaly-dialog.tsx       → Anomaly alert dialog
+    │   │   ├── 📄 settings-dialog.tsx      → Settings panel
+    │   │   ├── 📄 profile-sheet.tsx        → User profile panel
+    │   │   ├── 📄 job-details-drawer.tsx   → Job detail sidebar
+    │   │   ├── 📄 export-dialog.tsx        → Export data dialog
+    │   │   ├── 📄 status-chart.tsx         → Status pie chart
+    │   │   ├── 📄 backend-charts.tsx       → Backend metrics charts
+    │   │   ├── 📄 daily-summary-chart.tsx  → Daily jobs chart
+    │   │   ├── 📄 periodic-report-chart.tsx→ Periodic report chart
+    │   │   ├── 📄 api-speed-gauge.tsx      → API speed gauge
+    │   │   ├── 📄 language-switcher.tsx    → Language toggle
+    │   │   └── 📄 theme-toggle.tsx         → Dark/Light toggle
+    │   ├── 📁 providers/           → Context providers wrapper
+    │   └── 📁 ui/                  → ShadCN UI components (buttons, dialogs...)
+    │
+    ├── 📁 contexts/                ← GLOBAL STATE
+    │   └── (React Context files — auth, settings, data state)
+    │
+    ├── 📁 data/                    ← MOCK DATA
+    │   └── (Demo/simulated quantum job data for Mock Mode)
+    │
+    ├── 📁 hooks/                   ← CUSTOM REACT HOOKS
+    │   └── (useJobs, useBackends, useSettings etc.)
+    │
+    └── 📁 lib/                     ← UTILITY FUNCTIONS
+        └── (helper functions, TypeScript types, API calls)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  IMPORTANT FILES SUMMARY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Most Important File → Backend/backend.py  (మొత్తం quantum logic ఇక్కడే)
+  Main Page File      → src/app/page.tsx    (Landing page)
+  Dashboard Entry     → src/app/dashboard/page.tsx
+  Dashboard Layout    → src/app/dashboard/layout.tsx
+  AI Flows Folder     → src/ai/flows/
+

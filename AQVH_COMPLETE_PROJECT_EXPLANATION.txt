@@ -1,0 +1,1060 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║              01. PROJECT OVERVIEW — IBM QUANTUM OBSERVER                   ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+PROJECT NAME   : IBM Quantum Observer
+PROJECT TYPE   : Full-Stack SaaS Web Application (Hackathon Project - AQVH)
+TEAM/AUTHOR    : Venkat (AQVH-FINAL)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PROJECT IDEA (ఈ project ఎందుకు build చేశాం?)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+IBM Quantum computers చాలా powerful — కానీ వాటిని use చేసే researchers కి
+ఒక common problem ఉంది:
+
+  → IBM Quantum jobs submit చేసిన తర్వాత ఏం జరుగుతుందో easily track
+    చేయలేరు.
+  → Queue లో job ఎంత time ఉంది? Error వచ్చిందా? Backend healthy గా ఉందా?
+    ఇవన్నీ manually check చేయాల్సొస్తుంది.
+  → Quantum circuits ని debug చేయడం చాలా కష్టం.
+
+మా solution: ఒక REAL-TIME MONITORING DASHBOARD build చేశాం —
+    • Live లో IBM Quantum jobs track చేయవచ్చు
+    • AI assistant తో Qiskit code generate చేయవచ్చు
+    • Anomaly detection — unexpected failures అయినప్పుడు alerts వస్తాయి
+    • Backend health check — ప్రతి quantum computer status చూడవచ్చు
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  TARGET USERS (ఎవరికి useful?)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. Quantum Computing Researchers
+  2. University Students learning Qiskit
+  3. IBM Quantum account holders
+  4. Companies doing quantum experiments
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  KEY FEATURES (Main features ఏంటి?)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ✅ Real-time Job Tracking    — Live status: QUEUED → RUNNING → COMPLETED/ERROR
+  ✅ AI Chat Assistant         — Qiskit code generate, errors explain చేస్తుంది
+  ✅ Anomaly Detection         — Unexpected failures కి automatic alerts
+  ✅ Backend Health Monitor    — IBM Quantum computers status (Brisbane, Kyoto...)
+  ✅ Detailed Analytics        — QPU usage, error rates, job history charts
+  ✅ Session History           — All past sessions CSV/JSON export
+  ✅ Mock + Live Mode          — Demo data తో test చేయవచ్చు, లేదా real IBM account
+  ✅ Auth System               — Login / Signup / Forgot Password
+  ✅ SaaS Pricing              — Observer / Researcher / Lab plans
+  ✅ Dark Mode                 — Full dark/light theme support
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║              02. TECH STACK — ఏ Technologies వాడాం?                        ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  FRONTEND (User కి కనిపించే Part)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  🔷 Next.js 15 (App Router)
+      → React-based framework
+      → File-based routing: /app/dashboard, /app/login, /app/signup ...
+      → Server Components + Client Components mixed
+      → Port: localhost:9002
+
+  🔷 TypeScript
+      → Type safety కోసం
+      → .tsx files అన్నీ TypeScript తో
+
+  🔷 Tailwind CSS
+      → Utility-first CSS framework
+      → Dark mode support built-in
+
+  🔷 ShadCN UI + Radix Primitives
+      → Pre-built accessible components (Dialogs, Drawers, Dropdowns...)
+      → components/ui/ folder లో అన్నీ ఉన్నాయి
+
+  🔷 Recharts
+      → Charts & Graphs కోసం (Bar, Line, Pie charts)
+      → QPU usage, Job history visualizations
+
+  🔷 Lucide React
+      → Icons library
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  BACKEND (Server-side Logic)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  🐍 Python + FastAPI
+      → Backend API server
+      → File: Backend/backend.py (660 lines)
+      → Port: localhost:8000
+      → Async support (asyncio)
+
+  🐍 Qiskit IBM Runtime
+      → IBM Quantum తో connect అవడానికి
+      → Jobs fetch, submit, monitor చేయడానికి
+      → qiskit_ibm_runtime library
+
+  🐍 Pydantic
+      → Data validation (request/response models)
+
+  🐍 uvicorn
+      → FastAPI server run చేయడానికి ASGI server
+      → Command: uvicorn backend:app --reload
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  AI ENGINE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  🤖 Google Firebase Genkit
+      → AI flows orchestration
+      → 3 AI flows ఉన్నాయి:
+          1. analyze-job-anomalies.ts  — anomaly detection
+          2. dashboard-assistant.ts   — AI chat assistant
+          3. generate-circuit-diagram.ts — circuit diagram generation
+
+  🤖 Gemini API
+      → Google's LLM (AI model)
+      → .env లో GEMINI_API_KEY set చేయాలి
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  QUANTUM COMPUTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ⚛️  IBM Quantum Platform
+      → Real quantum computers: ibm_brisbane, ibm_kyoto, ibm_osaka ...
+      → IBM Quantum Token required (API key)
+      → 3 credentials needed:
+          IBM_QUANTUM_TOKEN    — API token
+          IBM_QUANTUM_INSTANCE — CRN instance string
+          IBM_QUANTUM_CHANNEL  — "ibm_cloud" or "ibm_quantum"
+
+  ⚛️  Qiskit
+      → Quantum circuit creation
+      → QuantumCircuit, Sampler, RealAmplitudes used
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  DEPLOYMENT / CONFIG
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  📦 Netlify (Frontend deploy)
+      → netlify.toml config file
+      → DEPLOY_NETLIFY_FIX.md — deployment fixes documented
+
+  📦 Firebase App Hosting
+      → apphosting.yaml config
+      → Alternative deployment option
+
+  📦 Node.js v18+
+  📦 Python v3.8+
+  📦 npm (package manager)
+  📦 pip (Python package manager)
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║              03. FOLDER STRUCTURE — Project లో ఏ files ఎక్కడ ఉన్నాయి?     ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+AQVH-FINAL/
+├── 📄 README.md                    → Project documentation (English)
+├── 📄 PROJECT_DOCUMENTATION.md     → Detailed project docs
+├── 📄 IBM_QUANTUM_SETUP.md         → IBM Quantum setup guide
+├── 📄 RUNNING_THE_APP.md           → How to run the app
+├── 📄 DEPLOY_NETLIFY_FIX.md        → Netlify deployment fixes
+├── 📄 package.json                 → Node.js dependencies list
+├── 📄 next.config.js               → Next.js configuration
+├── 📄 tailwind.config.ts           → Tailwind CSS configuration
+├── 📄 tsconfig.json                → TypeScript configuration
+├── 📄 netlify.toml                 → Netlify deployment config
+├── 📄 apphosting.yaml              → Firebase hosting config
+│
+├── 📁 Backend/                     ← PYTHON BACKEND
+│   ├── 📄 backend.py               → Main FastAPI server (660 lines)
+│   │                                  → API routes: /api/jobs, /api/backends, /api/metrics
+│   ├── 📄 ibm_cloud_client.py      → IBM Cloud connection helper
+│   ├── 📄 inspect_backend.py       → Backend inspection utility
+│   ├── 📄 requirements.txt         → Python dependencies
+│   ├── 📄 run_app.ps1              → PowerShell startup script
+│   └── 📄 start_backend.ps1        → Quick backend start script
+│
+└── 📁 src/                         ← NEXT.JS SOURCE CODE
+    │
+    ├── 📁 ai/                      ← AI ENGINE (Genkit)
+    │   ├── 📄 genkit.ts            → Genkit initialization
+    │   ├── 📄 dev.ts               → Development config
+    │   └── 📁 flows/               → AI Flow definitions
+    │       ├── 📄 analyze-job-anomalies.ts    → Anomaly detection AI
+    │       ├── 📄 dashboard-assistant.ts      → Chat AI assistant
+    │       └── 📄 generate-circuit-diagram.ts → Circuit diagram generator
+    │
+    ├── 📁 app/                     ← PAGES (Next.js App Router)
+    │   ├── 📄 layout.tsx           → Root layout (HTML head, body)
+    │   ├── 📄 globals.css          → Global CSS styles
+    │   ├── 📄 page.tsx             → Landing page (Home "/")
+    │   ├── 📁 login/               → /login page
+    │   ├── 📁 signup/              → /signup page
+    │   ├── 📁 forgot-password/     → /forgot-password page
+    │   ├── 📁 about/               → /about page
+    │   ├── 📁 pricing/             → /pricing page
+    │   └── 📁 dashboard/           ← DASHBOARD (Main App)
+    │       ├── 📄 layout.tsx       → Dashboard layout (sidebar + header)
+    │       ├── 📄 page.tsx         → Dashboard home (/dashboard)
+    │       ├── 📁 jobs/            → /dashboard/jobs — Job list
+    │       ├── 📁 sessions/        → /dashboard/sessions — Sessions
+    │       ├── 📁 ai-tools/        → /dashboard/ai-tools — AI features
+    │       ├── 📁 reports/         → /dashboard/reports — Reports
+    │       ├── 📁 explore/         → /dashboard/explore — Backend explorer
+    │       ├── 📁 calculator/      → /dashboard/calculator — QPU calc
+    │       ├── 📁 docs/            → /dashboard/docs — Documentation
+    │       ├── 📁 note/            → /dashboard/note — Notes
+    │       ├── 📁 account/         → /dashboard/account — Account settings
+    │       └── 📁 profile/         → /dashboard/profile — User profile
+    │
+    ├── 📁 components/              ← REUSABLE COMPONENTS
+    │   ├── 📁 dashboard/           → Dashboard-specific components (17 files)
+    │   │   ├── 📄 dashboard-header.tsx     → Top navigation bar
+    │   │   ├── 📄 jobs-table.tsx           → Jobs data table
+    │   │   ├── 📄 kpi-cards.tsx            → KPI metric cards
+    │   │   ├── 📄 assistant-chat.tsx       → AI chat window
+    │   │   ├── 📄 anomaly-dialog.tsx       → Anomaly alert dialog
+    │   │   ├── 📄 settings-dialog.tsx      → Settings panel
+    │   │   ├── 📄 profile-sheet.tsx        → User profile panel
+    │   │   ├── 📄 job-details-drawer.tsx   → Job detail sidebar
+    │   │   ├── 📄 export-dialog.tsx        → Export data dialog
+    │   │   ├── 📄 status-chart.tsx         → Status pie chart
+    │   │   ├── 📄 backend-charts.tsx       → Backend metrics charts
+    │   │   ├── 📄 daily-summary-chart.tsx  → Daily jobs chart
+    │   │   ├── 📄 periodic-report-chart.tsx→ Periodic report chart
+    │   │   ├── 📄 api-speed-gauge.tsx      → API speed gauge
+    │   │   ├── 📄 language-switcher.tsx    → Language toggle
+    │   │   └── 📄 theme-toggle.tsx         → Dark/Light toggle
+    │   ├── 📁 providers/           → Context providers wrapper
+    │   └── 📁 ui/                  → ShadCN UI components (buttons, dialogs...)
+    │
+    ├── 📁 contexts/                ← GLOBAL STATE
+    │   └── (React Context files — auth, settings, data state)
+    │
+    ├── 📁 data/                    ← MOCK DATA
+    │   └── (Demo/simulated quantum job data for Mock Mode)
+    │
+    ├── 📁 hooks/                   ← CUSTOM REACT HOOKS
+    │   └── (useJobs, useBackends, useSettings etc.)
+    │
+    └── 📁 lib/                     ← UTILITY FUNCTIONS
+        └── (helper functions, TypeScript types, API calls)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  IMPORTANT FILES SUMMARY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Most Important File → Backend/backend.py  (మొత్తం quantum logic ఇక్కడే)
+  Main Page File      → src/app/page.tsx    (Landing page)
+  Dashboard Entry     → src/app/dashboard/page.tsx
+  Dashboard Layout    → src/app/dashboard/layout.tsx
+  AI Flows Folder     → src/ai/flows/
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║              04. PROJECT WORKFLOW — Data ఎలా Flow అవుతుంది?                ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  COMPLETE DATA FLOW DIAGRAM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  [IBM Quantum Cloud]
+        ↕  (Qiskit IBM Runtime SDK)
+  [Python FastAPI Backend]  ←→  [Next.js Frontend]  ←→  [User Browser]
+        ↕                              ↕
+  [localhost:8000]            [localhost:9002]
+                                       ↕
+                              [Genkit AI Engine]
+                                       ↕
+                              [Gemini AI (Google)]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STEP-BY-STEP WORKFLOW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1: USER VISITS THE APP
+  User browser → localhost:9002 → Next.js Landing Page (page.tsx)
+  
+  Landing Page లో:
+    • "Get Started" button → /signup page
+    • "Sign In" button     → /login page
+    • Features section
+    • Pricing page
+    • About page
+
+────────────────────────────────────────────────────────────────────────────
+STEP 2: AUTHENTICATION
+  User → /login లేదా /signup
+  
+  Features:
+    • Email + Password login
+    • Social login (GitHub, Google) — simulated
+    • Forgot password flow
+    • Currently: Simulated auth (no real DB)
+  
+  After login → /dashboard redirect
+
+────────────────────────────────────────────────────────────────────────────
+STEP 3: DASHBOARD LOADS
+  User → /dashboard
+  
+  Dashboard Layout (layout.tsx) loads:
+    • Sidebar navigation
+    • Top header with settings, profile, theme toggle
+  
+  Dashboard page (page.tsx) loads:
+    • KPI Cards (total jobs, success rate, active sessions...)
+    • Job status charts
+    • Daily summary chart
+    • Recent jobs table (mini version)
+
+────────────────────────────────────────────────────────────────────────────
+STEP 4: LIVE MODE vs MOCK MODE
+  
+  Settings Dialog లో user choose చేయవచ్చు:
+  
+  MOCK MODE (default):
+    → src/data/ folder లో static JSON data వాడతాం
+    → IBM Quantum account అవసరం లేదు
+    → Demo/testing కోసం perfect
+  
+  LIVE MODE:
+    → Frontend → HTTP request → Python Backend (localhost:8000)
+    → Backend → IBM Quantum Cloud → Real job data fetch
+    → Backend → Response → Frontend → Display
+
+────────────────────────────────────────────────────────────────────────────
+STEP 5: PYTHON BACKEND API CALLS (Live Mode)
+
+  Frontend calls these Python API endpoints:
+
+  GET  /api/jobs              → All quantum jobs list fetch
+  GET  /api/jobs/{job_id}     → Specific job details fetch
+  POST /api/jobs              → New quantum job submit
+  GET  /api/backends          → All IBM Quantum backends list
+  GET  /api/backends/{name}   → Specific backend details + calibration
+  GET  /api/metrics           → Overall metrics (success rate, QPU usage)
+
+  Backend Process:
+    → IBM_QUANTUM_TOKEN తో QiskitRuntimeService connect
+    → service.jobs() → job list
+    → job.status(), job.metrics(), job.result() → job details
+    → FastAPI response → JSON data → Frontend
+
+────────────────────────────────────────────────────────────────────────────
+STEP 6: JOB TRACKING
+  
+  /dashboard/jobs page:
+    → Jobs Table (jobs-table.tsx) shows:
+        - Job ID
+        - Status (QUEUED/RUNNING/COMPLETED/ERROR)
+        - Backend name (ibm_brisbane etc.)
+        - Submission time
+        - QPU seconds used
+        - Region
+    
+    → Click on any job → Job Details Drawer opens (job-details-drawer.tsx)
+        - Full job metadata
+        - Circuit diagram
+        - QASM code
+        - Result data
+        - Status history timeline
+
+────────────────────────────────────────────────────────────────────────────
+STEP 7: AI ASSISTANT
+  
+  /dashboard/ai-tools (లేదా) Dashboard లో AI chat panel:
+    
+    User types query → dashboard-assistant.ts (Genkit flow)
+    → Gemini AI API call
+    → AI response (Qiskit code, error explanation, circuit optimization)
+    → Display in chat window
+  
+  AI can help with:
+    → "Write a Bell state circuit in Qiskit"
+    → "Why did my job fail with this error?"
+    → "How to optimize this quantum circuit?"
+
+────────────────────────────────────────────────────────────────────────────
+STEP 8: ANOMALY DETECTION
+  
+  Automatic background process:
+    → analyze-job-anomalies.ts (Genkit AI flow)
+    → Job data analyze చేస్తుంది
+    → Detects:
+        • High failure rate (normal కంటే ఎక్కువ errors)
+        • Unusual queue wait times
+        • Backend calibration issues
+    → Anomaly Dialog popup (anomaly-dialog.tsx) shows alert to user
+
+────────────────────────────────────────────────────────────────────────────
+STEP 9: BACKEND HEALTH MONITORING
+  
+  /dashboard/explore page:
+    → GET /api/backends → backend list
+    → ప్రతి backend కి:
+        • Status (active/inactive)
+        • Qubit count
+        • Pending jobs count
+        • Calibration data (T1, T2, readout error)
+    → Backend Charts (backend-charts.tsx) show metrics
+
+────────────────────────────────────────────────────────────────────────────
+STEP 10: REPORTS & EXPORT
+  
+  /dashboard/reports page:
+    → Period-wise job summaries
+    → Charts: daily/weekly/monthly views
+  
+  Export Dialog (export-dialog.tsx):
+    → Job data export to CSV or JSON format
+    → Research papers కోసం ready-to-use data
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SIMPLIFIED FLOW (చిన్నగా చెప్పాలంటే)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  User Login → Dashboard Open → (Mock/Live Mode choose)
+     ↓
+  Live Mode: Frontend → Python API → IBM Quantum → Job Data
+     ↓
+  Dashboard shows: Jobs, Metrics, Charts, Backend Health
+     ↓
+  AI Chat: User question → Genkit → Gemini → Answer
+     ↓
+  Anomaly detected: Auto alert → User notification
+     ↓
+  Export: Download job data as CSV/JSON
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║              05. BACKEND DEEP DIVE — Python FastAPI (backend.py)            ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+FILE: Backend/backend.py (660 lines)
+SERVER: FastAPI + uvicorn
+PORT: localhost:8000
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 1: IBM QUANTUM CONNECTION (Lines 34-65)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Environment variables నుండి credentials load అవుతాయి:
+    TOKEN    = IBM_QUANTUM_TOKEN
+    INSTANCE = IBM_QUANTUM_INSTANCE  
+    CHANNEL  = IBM_QUANTUM_CHANNEL (default: "ibm_cloud")
+
+  Connection attempt:
+    QiskitRuntimeService(channel, token, instance)
+    → Success: "✅ Connected to IBM Quantum Runtime service"
+    → Fail:    "❌ Failed to connect" — app still runs without live connection
+
+  Startup check: Available backends list fetch చేసి log చేస్తుంది
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 2: HELPER FUNCTIONS (Lines 92-133)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  STATUS_MAP — Job status normalize చేస్తుంది
+    "DONE" → "COMPLETED"
+    "CANCELED" → "CANCELLED"
+    ఇలా IBM API లో different spellings ని uniform చేస్తుంది
+
+  normalize_status(status_obj) → string
+    → Job status object నుండి clean string తీస్తుంది
+
+  mask_user_id(user_id) → "user_abc123"
+    → User privacy protect చేయడానికి SHA256 hash వాడతాం
+    → Real IBM user ID display చేయకుండా masked version show చేస్తాం
+
+  safe_call(obj, attr) → value or None
+    → Attribute safely access చేస్తుంది (error throw కాకుండా)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 3: job_to_dict() — Heart of the Backend (Lines 135-347)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ఒక IBM job object ని చూసి అన్ని details extract చేస్తుంది:
+
+  PART 1 - Basic Metadata:
+    job_id, program_id, instance, masked user
+
+  PART 2 - Backend/Environment:
+    backend name (ibm_brisbane etc.)
+    is_simulator? → mode = "Simulator" or "Real Quantum Computer"
+    region extraction (US East, Europe, Asia Pacific etc.)
+    
+    Optimization: 
+      → lite=True mode లో backend() API call skip చేస్తాం (faster)
+      → lite=False లో full backend object fetch
+
+  PART 3 - Status & Timeline:
+    status (QUEUED/RUNNING/COMPLETED/ERROR)
+    created_iso, completed_iso (datetime formatted)
+    total_completion_time (seconds)
+    pending_time (queue wait time)
+    in_progress_time (actual run time)
+
+  PART 4 - Usage & Metrics:
+    QPU seconds used
+    elapsed_time
+    qiskit_runtime_usage
+
+  PART 5 - Inputs (circuits, PUBs, observables):
+    Circuit QASM string
+    Qiskit circuit string representation
+    PUBs (Primitive Unified Blocs)
+    Observables
+
+  PART 6 - Results:
+    If COMPLETED: job.result() fetch → counts/measurements
+    Async call: asyncio.to_thread(job.result) — non-blocking
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 4: backend_to_dict() — Backend Health (Lines 358-513)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ఒక IBM quantum computer (backend) గురించి అన్ని info:
+
+  Basic Info (fast):
+    name, status (active/inactive), operational
+    qubit_count, pending_jobs, qpu_version
+    processor_type (Eagle r3, Falcon etc.)
+    basis_gates, CLOPS value
+
+  Detailed Calibration (slow, detailed=True only):
+    Per-qubit data:
+      T1 (microseconds) — qubit coherence time
+      T2 (microseconds) — qubit dephasing time
+      readout_error — measurement error rate
+    
+    Gate metrics:
+      2-qubit gate error rates (CX, ECR, CZ gates)
+      SX gate error rates
+      Median and best values calculated using numpy
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 5: API ROUTES (Lines 541-660)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  POST /api/jobs — Submit new quantum job
+    → Bell state circuit create చేసి submit చేస్తుంది
+    → QuantumCircuit(2,2) → Hadamard + CNOT gate
+    → Sampler primitive తో 1024 shots run
+    → Returns: {job_id, status: "QUEUED"}
+
+  GET /api/jobs — All jobs list
+    → Parameters: limit, status filter, lite mode
+    → asyncio.gather() తో parallel fetch (fast)
+    → Returns: Array of job objects
+
+  GET /api/jobs/{job_id} — Specific job
+    → Full detail fetch (lite=False)
+    → Returns: Complete job object with circuit, result
+
+  GET /api/backends — All backends
+    → detailed=False (fast mode)
+    → Returns: List of quantum computers with basic info
+
+  GET /api/backends/{name} — Specific backend
+    → detailed=True (slow, full calibration data)
+    → Returns: Complete backend data with qubit properties
+
+  GET /api/metrics — Overall metrics
+    → All jobs fetch → calculate_metrics()
+    → Returns: total_jobs, live_jobs, success_rate, avg_wait_time
+
+  CORS: allow_origins=["*"] — all origins allowed (dev mode)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  REQUIREMENTS (requirements.txt)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  fastapi          — Web framework
+  uvicorn          — ASGI server
+  qiskit           — Quantum computing SDK
+  qiskit-ibm-runtime — IBM Quantum connection
+  pydantic         — Data validation
+  python-dotenv    — .env file loading
+  certifi          — SSL certificates (Windows fix)
+  numpy            — Numerical calculations
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║              06. FRONTEND DEEP DIVE — Next.js Pages & Components            ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PAGE 1: LANDING PAGE  (/  →  src/app/page.tsx)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Sections:
+  
+  🔹 Navbar (fixed top)
+      → IBM Quantum Observer logo + CircuitBoard icon
+      → Links: Features, Pricing, About
+  
+  🔹 Hero Section
+      → Big gradient heading: "IBM Quantum Observer"
+      → Subtitle: "Real-time monitoring, anomaly detection, AI-driven insights"
+      → Radial gradient dot background effect
+      → CTA Buttons: "Get Started" (/signup), "Sign In" (/login)
+  
+  🔹 Dashboard Preview Section
+      → Mock browser window showing dashboard layout
+      → Hover effect: "View Live Demo" button appears
+      → Link to /dashboard
+  
+  🔹 Features Section (6 cards)
+      1. Live Job Tracking     (Activity icon - blue)
+      2. AI Assistant (Genkit) (Bot icon - purple)
+      3. Anomaly Detection     (Zap icon - red)
+      4. Backend Health        (Server icon - green)
+      5. Session History       (Calendar icon - yellow)
+      6. Mock & Live Modes     (Settings icon - indigo)
+  
+  🔹 Footer
+      → Copyright, Terms of Service, Privacy links
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PAGE 2: AUTH PAGES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  /login          → Email/Password + GitHub/Google login
+  /signup         → Account create form
+  /forgot-password → Password reset flow
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PAGE 3: DASHBOARD HOME  (/dashboard  →  dashboard/page.tsx)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  KPI Cards (kpi-cards.tsx):
+    → Total Jobs count
+    → Live Jobs (RUNNING + QUEUED)
+    → Success Rate (%)
+    → Average Wait Time
+    → Open Sessions
+    → API Speed (ms)
+
+  Charts Section:
+    → Status Chart (status-chart.tsx) — pie chart of job statuses
+    → Daily Summary Chart (daily-summary-chart.tsx) — bar chart
+    → API Speed Gauge (api-speed-gauge.tsx) — speed meter
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PAGE 4: JOBS  (/dashboard/jobs)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Jobs Table (jobs-table.tsx):
+    Columns:
+      • Job ID (clickable)
+      • Status badge (color-coded)
+      • Program type
+      • Backend (quantum computer name)
+      • Region
+      • Submitted time
+      • QPU seconds
+      • Mode (Real/Simulator)
+    
+    Features:
+      • Sorting, filtering
+      • Click → opens Job Details Drawer
+  
+  Job Details Drawer (job-details-drawer.tsx):
+    → Full job information panel
+    → Status history timeline
+    → Circuit diagram display
+    → QASM code view
+    → Result data
+    → Timing breakdown (pending time, run time)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PAGE 5: AI TOOLS  (/dashboard/ai-tools)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  AI Chat (assistant-chat.tsx):
+    → Chat interface (like ChatGPT style)
+    → User query → Genkit flow → Gemini response
+    → Qiskit code generation with syntax highlighting
+    → Error explanation in plain language
+    → Circuit optimization suggestions
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PAGE 6: EXPLORE  (/dashboard/explore)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Backend explorer:
+    → List of all IBM Quantum computers
+    → Click on backend → detailed calibration data
+    → Backend Charts (backend-charts.tsx): T1, T2, error rates
+    → Qubit topology visualization
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PAGE 7: REPORTS  (/dashboard/reports)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Periodic Report Chart (periodic-report-chart.tsx):
+    → Weekly/Monthly job summaries
+    → Success vs failure trends
+  
+  Export Dialog (export-dialog.tsx):
+    → Format: CSV or JSON
+    → Filter by date range
+    → Download button
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  DASHBOARD HEADER (dashboard-header.tsx)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Top navigation bar contains:
+    → Page title
+    → Theme Toggle (dark-header.tsx) — dark/light switch
+    → Language Switcher (language-switcher.tsx) — EN/others
+    → Settings icon → Settings Dialog (settings-dialog.tsx)
+        • Live Mode / Mock Mode toggle
+        • Refresh interval
+        • Other preferences
+    → Profile icon → Profile Sheet (profile-sheet.tsx)
+        • User name, email
+        • Plan info
+        • Logout
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ANOMALY DETECTION POPUP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Anomaly Dialog (anomaly-dialog.tsx):
+    → Automatic detection result display
+    → Shows: type of anomaly, severity, affected jobs
+    → AI-generated explanation (via Genkit)
+    → Dismiss or investigate options
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  OTHER PAGES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  /dashboard/sessions   → Session history (grouped by date)
+  /dashboard/calculator → QPU time calculator tool
+  /dashboard/docs       → Built-in documentation
+  /dashboard/note       → Quick notes for researchers
+  /dashboard/account    → Account settings
+  /dashboard/profile    → User profile details
+
+  /about   → About the project page
+  /pricing → SaaS pricing plans
+    → Observer plan (Free)
+    → Researcher plan (Pro)
+    → Lab plan (Enterprise)
+    → Monthly/Annual toggle
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║              07. AI ENGINE — Genkit Flows Explained                         ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+LOCATION: src/ai/flows/
+ENGINE: Google Firebase Genkit
+AI MODEL: Gemini (Google)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  WHAT IS GENKIT?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Google Firebase Genkit = AI orchestration framework
+  
+  మనం Genkit వాడే reason:
+    → AI flows ని TypeScript లో define చేయవచ్చు
+    → Gemini/other AI models తో easily connect
+    → Input/output schemas define చేయవచ్చు (type safety)
+    → Genkit Inspector (localhost:4000) తో debug చేయవచ్చు
+    → Production ready AI pipelines
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  FLOW 1: analyze-job-anomalies.ts
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  PURPOSE: Quantum jobs లో anomalies detect చేయడం
+  
+  Input:
+    → List of recent jobs (job_id, status, wait_time, error_rate...)
+    → Historical averages (normal behavior)
+  
+  Process:
+    → Genkit flow → Gemini AI call
+    → Prompt: "Analyze these quantum jobs and detect anomalies.
+               Look for: unusual failure rates, long queue times,
+               backend calibration issues..."
+    → AI analyzes patterns
+  
+  Output:
+    → hasAnomaly: boolean
+    → anomalies: Array of detected issues
+      Each issue:
+        - type (high_failure_rate / long_queue / calibration_issue)
+        - severity (low/medium/high)
+        - description
+        - affected_jobs (list)
+        - recommendation
+    → summary: Overall health assessment
+  
+  When triggered:
+    → Dashboard load అయినప్పుడు
+    → User manually refresh చేసినప్పుడు
+    → Periodic background check
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  FLOW 2: dashboard-assistant.ts
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  PURPOSE: AI Chat Assistant — quantum computing questions answer చేయడం
+  
+  Input:
+    → userMessage: User's question/request
+    → conversationHistory: Previous messages (context)
+    → currentJobData: Optional — current dashboard data (for context)
+  
+  Process:
+    → Genkit flow → Gemini AI call
+    → System prompt includes:
+        "You are an IBM Quantum expert assistant.
+         Help users with Qiskit code, explain quantum errors,
+         optimize circuits, and monitor their quantum experiments."
+    → Conversation history maintained (multi-turn chat)
+  
+  Output:
+    → AI response text
+    → Optional: code blocks (Qiskit code)
+    → Optional: suggested actions
+  
+  Example conversations:
+    User: "Write a GHZ state circuit for 3 qubits"
+    AI: ```python
+        qc = QuantumCircuit(3, 3)
+        qc.h(0)
+        qc.cx(0, 1)
+        qc.cx(0, 2)
+        qc.measure_all()
+        ```
+    
+    User: "Why did my job get ERROR status?"
+    AI: "This error typically means... Here's how to fix it..."
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  FLOW 3: generate-circuit-diagram.ts
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  PURPOSE: Quantum circuit diagram generate చేయడం / explain చేయడం
+  
+  Input:
+    → circuitData: QASM string or Qiskit circuit description
+    → format: "diagram" or "explanation"
+  
+  Process:
+    → If QASM provided → parse and generate ASCII diagram
+    → AI explains what the circuit does (in plain English)
+    → Identifies gate types, qubit operations
+  
+  Output:
+    → diagram: ASCII art circuit representation
+    → explanation: Plain language description
+    → gateCount: Number of gates
+    → depth: Circuit depth
+    → complexity: Simple/Medium/Complex
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  GENKIT INITIALIZATION (genkit.ts)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  import {genkit} from 'genkit'
+  import {googleAI} from '@genkit-ai/googleai'
+  
+  export const ai = genkit({
+    plugins: [googleAI()],
+    model: 'googleai/gemini-2.0-flash'  // or gemini-1.5-pro
+  })
+  
+  GEMINI_API_KEY from .env.local file
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  HOW AI FLOWS WORK IN NEXT.JS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. Frontend component (assistant-chat.tsx) → user sends message
+  2. Next.js Server Action or API route call
+  3. Genkit flow function called (server-side)
+  4. Gemini API call with structured prompt
+  5. AI response received
+  6. Parsed and returned to frontend
+  7. Chat window లో displayed
+
+  Note: Genkit runs SERVER-SIDE only
+        (API key browser కి expose కాదు — secure)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  GENKIT INSPECTOR (Debug Tool)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Command: npm run genkit:dev
+  URL: localhost:4000
+  
+  Features:
+    → All flows list
+    → Test flows manually
+    → View input/output
+    → Debug prompts
+    → Trace logs
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║              08. HOW TO RUN — Project Start చేయడం ఎలా?                     ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PREREQUISITES (ముందు ఇవి install చేసుకోవాలి)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ✅ Node.js v18 or later    → https://nodejs.org/
+  ✅ npm (comes with Node)
+  ✅ Python 3.8 or later     → https://python.org/
+  ✅ pip (comes with Python)
+  ✅ IBM Quantum account     → https://quantum.ibm.com/ (for Live Mode)
+  ✅ Google AI API Key       → https://aistudio.google.com/ (for AI features)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STEP 1: PROJECT FOLDER లోకి వెళ్ళు
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  cd AQVH-FINAL/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STEP 2: ENVIRONMENT VARIABLES SET UP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Project root లో .env.local file create చేయి:
+  
+  ┌─────────────────────────────────────────────────────┐
+  │  .env.local file contents:                          │
+  │                                                     │
+  │  GEMINI_API_KEY=your_gemini_api_key_here            │
+  │                                                     │
+  └─────────────────────────────────────────────────────┘
+
+  Backend/.env file create చేయి (IBM credentials కోసం):
+  
+  ┌─────────────────────────────────────────────────────┐
+  │  Backend/.env file contents:                        │
+  │                                                     │
+  │  IBM_QUANTUM_TOKEN=your_ibm_token_here              │
+  │  IBM_QUANTUM_INSTANCE=your_instance_crn_here        │
+  │  IBM_QUANTUM_CHANNEL=ibm_cloud                      │
+  │                                                     │
+  └─────────────────────────────────────────────────────┘
+
+  NOTE: IBM credentials optional — Mock Mode కి అవసరం లేదు
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STEP 3: FRONTEND INSTALL & START
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  TERMINAL 1 (Frontend):
+  
+  # Node modules install (first time only)
+  npm install
+  
+  # Development server start
+  npm run dev
+  
+  ✅ Frontend: http://localhost:9002
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STEP 4: BACKEND INSTALL & START (Live Mode కోసం)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  TERMINAL 2 (Backend):
+  
+  # Backend folder లోకి వెళ్ళు
+  cd Backend/
+  
+  # Virtual environment create (first time only)
+  python -m venv venv
+  
+  # Virtual environment activate
+  # Windows:
+  venv\Scripts\activate
+  # Linux/Mac:
+  source venv/bin/activate
+  
+  # Python packages install (first time only)
+  pip install -r requirements.txt
+  
+  # Backend server start
+  uvicorn backend:app --reload
+  
+  ✅ Backend API: http://localhost:8000
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STEP 5: (OPTIONAL) GENKIT INSPECTOR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  TERMINAL 3 (Genkit - optional):
+  
+  npm run genkit:dev
+  
+  ✅ Genkit Inspector: http://localhost:4000
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STEP 6: APP USE చేయడం
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Browser open → http://localhost:9002
+  
+  Mock Mode (default):
+    → Login with any credentials
+    → Dashboard automatically shows demo data
+    → IBM credentials అవసరం లేదు
+  
+  Live Mode:
+    → Dashboard → Settings (gear icon) → Enable Live Mode
+    → Backend running అయి ఉండాలి (localhost:8000)
+    → IBM Quantum credentials .env లో ఉండాలి
+    → Real IBM job data show అవుతుంది
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  QUICK SUMMARY TABLE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Service          Command                    URL
+  ─────────────    ─────────────────────────  ──────────────────────
+  Frontend         npm run dev                http://localhost:9002
+  Backend          uvicorn backend:app        http://localhost:8000
+  Genkit (opt)     npm run genkit:dev         http://localhost:4000
+  Backend API doc  (auto generated by FastAPI) http://localhost:8000/docs
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  COMMON ERRORS & FIXES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ❌ "IBM Quantum service not available"
+     Fix: IBM credentials .env లో add చేయి, లేదా Mock Mode use చేయి
+
+  ❌ "Could not find TLS CA certificate bundle"  
+     Fix: backend.py లో certifi automatically fix చేస్తోంది
+
+  ❌ "GEMINI_API_KEY not found"
+     Fix: .env.local లో GEMINI_API_KEY add చేయి
+
+  ❌ Frontend cannot connect to backend (Live Mode)
+     Fix: Backend (uvicorn) running అవుతుందా check చేయి
+          CORS already allow_origins=["*"] set ఉంది — ok
+
+  ❌ Module not found errors
+     Fix: npm install (frontend) లేదా pip install -r requirements.txt (backend)
+

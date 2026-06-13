@@ -1,0 +1,104 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║              02. TECH STACK — ఏ Technologies వాడాం?                        ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  FRONTEND (User కి కనిపించే Part)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  🔷 Next.js 15 (App Router)
+      → React-based framework
+      → File-based routing: /app/dashboard, /app/login, /app/signup ...
+      → Server Components + Client Components mixed
+      → Port: localhost:9002
+
+  🔷 TypeScript
+      → Type safety కోసం
+      → .tsx files అన్నీ TypeScript తో
+
+  🔷 Tailwind CSS
+      → Utility-first CSS framework
+      → Dark mode support built-in
+
+  🔷 ShadCN UI + Radix Primitives
+      → Pre-built accessible components (Dialogs, Drawers, Dropdowns...)
+      → components/ui/ folder లో అన్నీ ఉన్నాయి
+
+  🔷 Recharts
+      → Charts & Graphs కోసం (Bar, Line, Pie charts)
+      → QPU usage, Job history visualizations
+
+  🔷 Lucide React
+      → Icons library
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  BACKEND (Server-side Logic)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  🐍 Python + FastAPI
+      → Backend API server
+      → File: Backend/backend.py (660 lines)
+      → Port: localhost:8000
+      → Async support (asyncio)
+
+  🐍 Qiskit IBM Runtime
+      → IBM Quantum తో connect అవడానికి
+      → Jobs fetch, submit, monitor చేయడానికి
+      → qiskit_ibm_runtime library
+
+  🐍 Pydantic
+      → Data validation (request/response models)
+
+  🐍 uvicorn
+      → FastAPI server run చేయడానికి ASGI server
+      → Command: uvicorn backend:app --reload
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  AI ENGINE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  🤖 Google Firebase Genkit
+      → AI flows orchestration
+      → 3 AI flows ఉన్నాయి:
+          1. analyze-job-anomalies.ts  — anomaly detection
+          2. dashboard-assistant.ts   — AI chat assistant
+          3. generate-circuit-diagram.ts — circuit diagram generation
+
+  🤖 Gemini API
+      → Google's LLM (AI model)
+      → .env లో GEMINI_API_KEY set చేయాలి
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  QUANTUM COMPUTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ⚛️  IBM Quantum Platform
+      → Real quantum computers: ibm_brisbane, ibm_kyoto, ibm_osaka ...
+      → IBM Quantum Token required (API key)
+      → 3 credentials needed:
+          IBM_QUANTUM_TOKEN    — API token
+          IBM_QUANTUM_INSTANCE — CRN instance string
+          IBM_QUANTUM_CHANNEL  — "ibm_cloud" or "ibm_quantum"
+
+  ⚛️  Qiskit
+      → Quantum circuit creation
+      → QuantumCircuit, Sampler, RealAmplitudes used
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  DEPLOYMENT / CONFIG
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  📦 Netlify (Frontend deploy)
+      → netlify.toml config file
+      → DEPLOY_NETLIFY_FIX.md — deployment fixes documented
+
+  📦 Firebase App Hosting
+      → apphosting.yaml config
+      → Alternative deployment option
+
+  📦 Node.js v18+
+  📦 Python v3.8+
+  📦 npm (package manager)
+  📦 pip (Python package manager)
+
